@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор гідратації - Лабораторна 5</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body {
+            background: #f4f7f9;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 { color: #2c3e50; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; font-size: 14px; margin-bottom: 5px; color: #555; }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        button:hover { background: #2980b9; }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e1f5fe;
+            border-radius: 8px;
+            color: #01579b;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        function WaterCalculator() {
+            // Використання React-хуків (useState) [cite: 23]
+            const [weight, setWeight] = React.useState('');
+            const [gender, setGender] = React.useState('male');
+            const [result, setResult] = React.useState(null);
+
+            const calculate = () => {
+                if (weight > 0) {
+                    // Базова логіка: для чоловіків 35мл/кг, для жінок 31мл/кг
+                    const multiplier = gender === 'male' ? 0.035 : 0.031;
+                    const total = (weight * multiplier).toFixed(2);
+                    setResult(total);
+                }
+            };
+
+            return (
+                <div className="card">
+                    <h2>💧 AquaCalc</h2>
+                    <p style={{fontSize: '12px', color: '#888'}}>Розрахунок денної норми води</p>
+                    
+                    <div className="input-group">
+                        <label>Ваша вага (кг):</label>
+                        <input 
+                            type="number" 
+                            value={weight} 
+                            onChange={(e) => setWeight(e.target.value)} 
+                            placeholder="Наприклад: 80"
+                        />
+                    </div>
+
+                    <div className="input-group">
+                        <label>Ваша стать:</label>
+                        <select value={gender} onChange={(e) => setGender(e.target.value)}>
+                            <option value="male">Чоловік</option>
+                            <option value="female">Жінка</option>
+                        </select>
+                    </div>
+
+                    <button onClick={calculate}>Розрахувати</button>
+
+                    {result && (
+                        <div className="result">
+                            <strong>Рекомендовано: {result} л / день</strong>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<WaterCalculator />);
+    </script>
+</body>
+</html>
